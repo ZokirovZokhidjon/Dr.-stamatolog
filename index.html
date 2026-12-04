@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Stomatolog — Adham Shamshiddinovich</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            background-color: #f8faff;
+            color: #1e293b;
+        }
+
+        body {
+            padding: 20px 15px;
+        }
+
+        .container {
+            max-width: 1180px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* 1. Юқори қисм (Header) */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-bottom: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .brand img {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #5b63b7;
+            background: #eef2ff;
+            flex-shrink: 0;
+        }
+
+        .brand-text h2 {
+            font-size: clamp(17px, 2vw, 20px);
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .brand-text p {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            color: #475569;
+            max-width: 340px;
+        }
+
+        .icon-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #eef2ff;
+            color: #5b63b7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .phone-box {
+            text-align: right;
+        }
+
+        .phone-box a {
+            display: block;
+            font-size: clamp(16px, 2vw, 18px);
+            font-weight: 700;
+            color: #0f172a;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .phone-box a:hover {
+            color: #5b63b7;
+        }
+
+        .phone-box span {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* 2. Навигация панели (Navbar) */
+        .navbar {
+            background-color: #5b63b7;
+            border-radius: 50px;
+            padding: 10px 14px 10px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 0 8px 20px rgba(91, 99, 183, 0.2);
+            margin-bottom: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.25s;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #ffffff;
+            color: #5b63b7;
+        }
+
+        /* 3. Асосий баннер ва Карусел (Hero Slider) */
+        .hero {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 44px 64px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .hero-slides {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.04);
+            transition: opacity 0.9s ease-in-out, transform 5s ease-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(240, 246, 255, 0.95) 0%, rgba(240, 246, 255, 0.82) 55%, rgba(240, 246, 255, 0.25) 100%);
+            z-index: 1;
+        }
+
+        .hero-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 32px 36px;
+            border-radius: 20px;
+            max-width: 560px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+            z-index: 2;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .card-top img {
+            width: 86px;
+            height: 86px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 2px solid #eef2ff;
+            flex-shrink: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #5b63b7;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .hero-card h1 {
+            font-size: clamp(20px, 2.4vw, 24px);
+            line-height: 1.3;
+            color: #0f172a;
+        }
+
+        .hero-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        .services-mini {
+            list-style: none;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 14px;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .services-mini li::before {
+            content: "✔ ";
+            color: #5b63b7;
+            font-weight: bold;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            text-align: center;
+            background-color: #e6518a;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(230, 81, 138, 0.35);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .cta-btn:hover {
+            background-color: #d13d76;
+            transform: translateY(-2px);
+        }
+
+        /* Слайдер стрелкалари */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 44px;
+            background-color: rgba(91, 99, 183, 0.9);
+            color: #ffffff;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            z-index: 3;
+        }
+
+        .slider-arrow:hover {
+            background-color: #484fa1;
+        }
+
+        .arrow-left {
+            left: 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .arrow-right {
+            right: 0;
+            border-radius: 10px 0 0 10px;
+        }
+
+        /* Пастки нуқталар */
+        .slider-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 3;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid #94a3b8;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            width: 26px;
+            background-color: #5b63b7;
+            border-color: #5b63b7;
+        }
+
+        /* Планшетлар учун (<= 992px) */
+        @media (max-width: 992px) {
+            .hero {
+                padding: 36px 48px;
+            }
+            .header-info {
+                gap: 18px;
+            }
+        }
+
+        /* Телефонлар учун (<= 768px) */
+        @media (max-width: 768px) {
+            body {
+                padding: 14px 10px;
+            }
+
+            .top-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding-bottom: 14px;
+            }
+
+            .header-info {
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .phone-box {
+                text-align: left;
+            }
+
+            /* Меню мобилда чиройли жойлашиши */
+            .navbar {
+                border-radius: 20px;
+                padding: 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 10px 16px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .nav-btn {
+                text-align: center;
+                width: 100%;
+                padding: 10px 16px;
+            }
+
+            /* Баннер ва карточка мобилда */
+            .hero {
+                padding: 24px 36px 46px 36px;
+                min-height: auto;
+                border-radius: 18px;
+            }
+
+            .hero-overlay {
+                background: linear-gradient(180deg, rgba(240, 246, 255, 0.88) 0%, rgba(240, 246, 255, 0.95) 100%);
+            }
+
+            .hero-card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .card-top {
+                gap: 12px;
+            }
+
+            .card-top img {
+                width: 68px;
+                height: 68px;
+                border-radius: 12px;
+            }
+
+            .hero-card h1 {
+                font-size: 18px;
+            }
+
+            .hero-card p {
+                font-size: 14px;
+                margin-bottom: 14px;
+            }
+
+            .services-mini {
+                grid-template-columns: 1fr;
+                gap: 6px;
+                font-size: 13.5px;
+                margin-bottom: 18px;
+            }
+
+            .cta-btn {
+                width: 100%;
+                padding: 13px 18px;
+                font-size: 14.5px;
+            }
+
+            .slider-arrow {
+                width: 30px;
+                height: 36px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1. Юқори қисм -->
+    <header class="top-header">
+        <div class="brand">
+            <img src="logo.jpg" alt="Dr. Stomatolog Logo">
+            <div class="brand-text">
+                <h2>Dr. Adham Shamshiddinovich</h2>
+                <p>Соғлом тиш — бахтли ҳаёт!</p>
+            </div>
+        </div>
+
+        <div class="header-info">
+            <div class="info-item">
+                <div class="icon-circle">📍</div>
+                <div>
+                    <strong>Манзилимиз</strong><br>
+                    Наманган шаҳри, Охунбобоев булвари (Мўлжал: Leore меҳмонхонаси ёнида)
+                </div>
+            </div>
+
+            <div class="phone-box">
+                <a href="tel:+998950580002">+998 (95) 058-00-02</a>
+                <span>Душанба - Якшанба: 08:00 - 20:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Навигация панели -->
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#home">Бош саҳифа</a></li>
+            <li><a href="#services">Хизматлар</a></li>
+            <li><a href="#prices">Нархлар</a></li>
+            <li><a href="#about">Шифокор ҳақида</a></li>
+            <li><a href="#contact">Алоқа</a></li>
+        </ul>
+        <a href="https://t.me/Shamshiddinovich_002" target="_blank" class="nav-btn">
+            Қўнғироқ буюртма қилиш
+        </a>
+    </nav>
+
+    <!-- 3. Асосий баннер (Карусел фон билан) -->
+    <section class="hero" id="heroSlider">
+        <div class="hero-slides">
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1600&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1600&q=80');"></div>
+        </div>
+        <div class="hero-overlay"></div>
+
+        <button class="slider-arrow arrow-left" id="prevSlide" aria-label="Олдинги">&#10094;</button>
+
+        <div class="hero-card">
+            <div class="card-top">
+                <img src="clin2.jpg" alt="Dr. Adham Shamshiddinovich">
+                <div>
+                    <span class="badge">🦷 Замонавий стоматология</span>
+                    <h1>Dr. Stomatolog Adham Shamshiddinovich</h1>
+                </div>
+            </div>
+            
+            <p>Оғриқсиз ва кафолатли стоматологик хизматлар. Қулай вақтда қабулга ёзилинг:</p>
+            
+            <ul class="services-mini">
+                <li>Даволаш ва профилактика</li>
+                <li>Эстетик стоматология</li>
+                <li>Протезлаш хизмати</li>
+                <li>Оғиз бўшлиғи гигиенаси</li>
+            </ul>
+
+            <a href="https://t.me/Shamshiddinovich_002" target="_blank" class="cta-btn">
+                Қабулга ёзилиш (Telegram)
+            </a>
+        </div>
+
+        <button class="slider-arrow arrow-right" id="nextSlide" aria-label="Кейинги">&#10095;</button>
+
+        <div class="slider-dots" id="sliderDots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+        </div>
+    </section>
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    let currentIndex = 0;
+    let slideInterval;
+
+    function showSlide(index) {
+        if (index >= slides.length) currentIndex = 0;
+        else if (index < 0) currentIndex = slides.length - 1;
+        else currentIndex = index;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === currentIndex);
+            dots[i].classList.toggle('active', i === currentIndex);
+        });
+    }
+
+    function nextSlide() {
+        showSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+        showSlide(currentIndex - 1);
+    }
+
+    function startAutoSlide() {
+        slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    function resetAutoSlide() {
+        clearInterval(slideInterval);
+        startAutoSlide();
+    }
+
+    nextBtn.addEventListener('click', () => {
+        nextSlide();
+        resetAutoSlide();
+    });
+
+    prevBtn.addEventListener('click', () => {
+        prevSlide();
+        resetAutoSlide();
+    });
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            showSlide(Number(dot.dataset.index));
+            resetAutoSlide();
+        });
+    });
+
+    startAutoSlide();
+</script>
+
+</body>
+</html>
